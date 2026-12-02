@@ -1,5 +1,6 @@
 from django.urls import path
 from . import views
+from .city_api import city_write
 
 app_name = 'advanced_js_mapping'
 
@@ -13,4 +14,6 @@ urlpatterns = [
     path('api/polygon-search/', views.polygon_search, name='polygon_search'),
     path('api/cities/', views.cities_api, name='cities_api'),
     path('api/distance-search/', views.distance_search, name='distance_search'),
+    path("api/cities/create/", city_write, name="city_create"),
+    path("api/cities/<int:city_id>/", city_write, name="city_update"),
 ]
