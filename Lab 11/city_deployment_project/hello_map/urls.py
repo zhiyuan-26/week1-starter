@@ -18,8 +18,10 @@ from django.contrib import admin
 from django.urls import path, include
 from mapping.views import map_view
 from django.contrib.auth import views as auth_views
+from .health import ready
 
 urlpatterns = [
+    path("health/ready/", ready, name="ready"),
     path('', map_view, name='map'),
     path('admin/', admin.site.urls),
     path('advanced-js-mapping/', include('advanced_js_mapping.urls')),
